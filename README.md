@@ -2,6 +2,63 @@
 
 Esta é uma API REST completa construída como um tema para o WordPress. Ela permite gerenciar usuários, produtos (com upload de imagens) e transações de compra e venda, seguindo uma arquitetura moderna Model-Controller.
 
+
+## Requisitos do Projeto
+
+### Requisitos Funcionais (RF)
+*Descrevem **o que** o sistema deve fazer.*
+
+#### RF - Autenticação e Usuários
+- **RF01:** O sistema deve permitir que um visitante se cadastre como um novo usuário, fornecendo nome, e-mail, senha e dados de endereço.
+- **RF02:** O sistema deve validar se um e-mail já está em uso durante o cadastro, impedindo a criação de contas duplicadas.
+- **RF03:** O sistema deve permitir que um usuário registrado faça login utilizando seu nome de usuário (ou e-mail) e senha.
+- **RF04:** O sistema deve gerar um token de autenticação (JWT) para o usuário após um login bem-sucedido.
+- **RF05:** Um usuário autenticado deve poder visualizar seus próprios dados cadastrais.
+- **RF06:** Um usuário autenticado deve poder atualizar seus próprios dados cadastrais, incluindo nome, e-mail, senha e endereço.
+- **RF07:** O sistema não deve permitir que um usuário visualize ou edite os dados de outro usuário.
+
+#### RF - Gerenciamento de Produtos
+- **RF08:** Um usuário autenticado deve poder cadastrar um novo produto para venda.
+- **RF09:** O cadastro de um produto deve incluir nome, preço, descrição e uma ou mais fotos.
+- **RF10:** O sistema deve permitir que qualquer pessoa (autenticada ou não) visualize a lista de produtos disponíveis para venda.
+- **RF11:** A listagem de produtos deve ser paginada, permitindo que o cliente requisite páginas e limites de itens específicos.
+- **RF12:** A listagem de produtos deve permitir a busca por um termo no nome do produto.
+- **RF13:** A listagem de produtos deve permitir a filtragem por vendedor.
+- **RF14:** O sistema deve permitir que qualquer pessoa visualize os detalhes completos de um único produto, incluindo suas fotos.
+- **RF15:** Um usuário autenticado deve poder deletar um produto que ele mesmo cadastrou.
+- **RF16:** O sistema deve impedir que um usuário delete um produto que não lhe pertence.
+- **RF17:** Ao deletar um produto, o sistema deve também apagar as imagens associadas a ele.
+
+#### RF - Transações (Compra e Venda)
+- **RF18:** Um usuário autenticado (comprador) deve poder realizar a compra de um produto de outro usuário (vendedor).
+- **RF19:** O sistema deve registrar os detalhes da transação, incluindo quem comprou, quem vendeu, o produto e o endereço de entrega.
+- **RF20:** O sistema deve impedir a compra de um produto que já foi marcado como "vendido".
+- **RF21:** Ao registrar uma nova transação, o sistema deve automaticamente atualizar o status do produto correspondente para "vendido".
+- **RF22:** Um usuário autenticado deve poder visualizar o histórico de suas próprias compras.
+- **RF23:** Um usuário autenticado deve poder visualizar o histórico de suas próprias vendas.
+
+---
+
+### Requisitos Não Funcionais (RNF)
+*Descrevem **como** o sistema deve ser e suas restrições.*
+
+#### RNF - Arquitetura e Tecnologia
+- **RNF01:** O sistema deve ser desenvolvido como um tema para a plataforma WordPress.
+- **RNF02:** Toda a lógica de negócio e exposição de dados deve ser feita através de uma API REST.
+- **RNF03:** O código do lado do servidor deve seguir os princípios de Programação Orientada a Objetos (OOP).
+- **RNF04:** O código deve ser estruturado no padrão Model-Controller para garantir a separação de responsabilidades entre a lógica de negócio (Model) e o gerenciamento das requisições (Controller).
+
+#### RNF - Segurança
+- **RNF05:** O acesso a rotas sensíveis (criação de conteúdo, visualização de dados privados, etc.) deve ser protegido e exigir um token de autenticação JWT válido.
+- **RNF06:** O token de autenticação deve ter um tempo de expiração definido (atualmente 30 minutos) para aumentar a segurança.
+- **RNF07:** Todas as entradas de dados provenientes do cliente devem ser sanitizadas no servidor para prevenir ataques como XSS (Cross-Site Scripting) e Injeção de SQL.
+
+#### RNF - Usabilidade e Padrões da API
+- **RNF08:** A comunicação entre cliente e servidor deve ser feita através do formato JSON.
+- **RNF09:** As rotas da API devem seguir os padrões RESTful, utilizando os verbos HTTP (`GET`, `POST`, `PUT`, `DELETE`) de forma semântica.
+- **RNF10:** As rotas e os nomes dos campos no JSON devem ser padronizados em inglês para facilitar a integração e a manutenção.
+- **RNF11:** Para endpoints de listagem, a API deve fornecer no cabeçalho da resposta o número total de itens (`X-Total-Count`) para facilitar a construção de interfaces de paginação no cliente.
+
 ## Pré-requisitos
 
 * Uma instalação limpa do WordPress.
